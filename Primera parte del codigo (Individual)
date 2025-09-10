@@ -1,0 +1,28 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class AdivinaNumero {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rnd = new Random();
+
+        // Número secreto entre 1 y 10
+        int secreto = rnd.nextInt(10) + 1;
+        int intento = 0;
+
+        System.out.println("Adivina el número (entre 1 y 10)");
+
+        // Mientras no adivine, se repite
+        while (intento != secreto) {
+            System.out.print("Tu número: ");
+            intento = sc.nextInt();
+
+            if (intento == secreto) {
+                System.out.println("¡Felicitaciones, adivinaste!");
+            } else {
+                System.out.println("Incorrecto, intenta otra vez.");
+            }
+        }
+    }
+
